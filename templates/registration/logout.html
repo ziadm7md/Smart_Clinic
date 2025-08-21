@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Logged Out - Smart Clinic{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2> You have been logged out.</h2>
+    <p>Thank you for using Smart Clinic.</p>
+    <a href="{% url 'login' %}" class="btn btn-primary mt-3">Log in again</a>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Doctor Schedule{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>📆 Schedule for Dr. {{ doctor.user.get_full_name }}</h2>
+
+    {% if schedule %}
+        <table class="table table-striped mt-4">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for slot in schedule %}
+                    <tr>
+                        <td>{{ slot.date }}</td>
+                        <td>{{ slot.time }}</td>
+                        <td>
+                            {% if slot.is_booked %}
+                                <span class="text-danger">Booked</span>
+                            {% else %}
+                                <span class="text-success">Available</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No schedule available.</p>
+    {% endif %}
+
+    <a href="{% url 'doctor_profile' doctor.user.id %}" class="btn btn-secondary mt-3">Back to Profile</a>
+</div>
+{% endblock %}

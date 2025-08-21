@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Browse Doctors{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">🩺 Available Doctors</h2>
+
+    {% if doctors %}
+        <div class="row">
+            {% for doctor in doctors %}
+                <div class="col-md-4 mb-4">
+                    <div class="card p-3 shadow-sm">
+                        <h4>{{ doctor.username }}</h4>
+                        <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+                        <p><strong>Clinic:</strong> {{ doctor.clinic }}</p>
+                        <a href="{% url 'book_appointment' %}?doctor_id={{ doctor.id }}" class="btn btn-primary">Book</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No doctors available.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+    <style>
+        .profile-container {
+            max-width: 600px;
+            margin: 60px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 14px rgba(0, 123, 255, 0.1);
+            border-left: 8px solid #84bfff;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: #1a73e8; 
+            text-align: center;
+        }
+
+        .profile-info p {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .profile-info strong {
+            color: #0b5394; 
+        }
+    </style>
+
+<h2> Patient Profile</h2>
+<img src="{% static 'images/patient.png' %}" alt="Profile Picture" style="width: 150px; height: 150px; border-radius: 50%;">
+<ul>
+    <li><strong>Name:</strong> {{ patient.user }}</li>
+    <li><strong>Age:</strong> {{ patient.age }}</li>
+    <li><strong>Gender:</strong> {{ patient.gender }}</li>
+    <li><strong>Medical History:</strong> {{ patient.medical_history }}</li>
+    <a href="{% url 'edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+
+</ul>
+
+{% endblock %}

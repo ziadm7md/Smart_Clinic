@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Appointment Confirmed{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2>✅ Your appointment has been booked successfully!</h2>
+    <p class="mt-3">We’ve saved your booking. You will be contacted if needed.</p>
+    <a href="{% url 'browse_doctors' %}" class="btn btn-primary mt-3">Back to Doctors</a>
+</div>
+{% endblock %}
