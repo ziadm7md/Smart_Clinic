@@ -1,13 +1,74 @@
-
 {% load static %}
-
 {% block content %}
-<div class="container mt-5 text-center">
-    <h1> 🏥 Welcome to Smart Clinic</h1>
-    <p class="lead mt-3">Your health, our priority.</p>
-    <div class="mt-4">
-        <a href="{% url 'login' %}" class="btn btn-primary me-2">Login</a>
-        <a href="{% url 'signup_choice' %}" class="btn btn-success">Sign Up</a>
+
+<style>
+    body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            background-image: url("{% static 'images/clinic2.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px 30px;
+            width: 40%;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.2);
+        }
+
+        
+        h1 {
+            color: #007bff;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        
+        p {
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1rem;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+   </style>
+   <div class="container">
+    <h1>Welcome to Smart Clinic</h1>
+    <p>Your health, our priority.</p>
+    <div>
+        <a href="{% url 'login' %}" class="btn">Login</a>
+        <a href="{% url 'signup_choice' %}" class="btn">Sign Up</a>
     </div>
 </div>
 {% endblock %}
